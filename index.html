@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sobre mim — Portfólio</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="site">
+    <!-- HEADER (parcial) -->
+    <div data-include="partials/header.html"></div>
+
+    <main class="container page snapper">
+      <!-- HERO tela-cheia -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Hey,<br> que <span>bom ter você por aqui!</span></h1>
+          <p>Me chamo <strong>Lincoln</strong>, sou desenvolvedor back-end, analise de dados e BI.</p>
+          <div>
+            <a class="button primary" href="portfolio.html">Ver projetos</a>
+            <a class="button" href="contato.html">Fale comigo</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img class="avatar" src="assets/img/perfil.png" alt="Foto de perfil de Lincoln Silveira" width="180" height="180">
+        </div>
+      </section>
+
+      <!-- Seção tela-cheia: Quem é o Lincoln + Habilidades -->
+      <section class="section-hero" id="sobre-e-habilidades" aria-labelledby="sobre-title">
+        <div class="section-hero-content">
+          <h2 id="sobre-title">Quem é o Lincoln?</h2>
+          <blockquote class="quote">
+            <p>“Uma mente que se abre para uma nova ideia nunca voltará ao seu tamanho original”.</p>
+          </blockquote>
+          <p>
+              Sou Lincoln Silveira, desenvolvedor de software com foco em Java e arquitetura de microsserviços.
+              <br>Trabalho principalmente com Spring Boot, construção de APIs, modelagem de dados e integração entre sistemas,
+              sempre buscando escrever código limpo, organizado e fácil de evoluir.
+              <br>
+              <br>
+              Além do back-end, tenho experiência com dados e BI, o que me ajuda a pensar sistemas já preparados para análise,
+              indicadores e tomada de decisão. Meu foco hoje é desenvolver soluções robustas, escaláveis e bem estruturadas,
+              conectando regras de negócio, boas práticas de arquitetura e uma visão prática de como o sistema gera valor para o negócio.
+          </p>
+        </div>
+
+        <div class="section-hero-aside" aria-labelledby="skills-title">
+          <h3 id="skills-title">Habilidades</h3>
+          <ul class="chips">
+            <li>Java • Spring Boot • JPA/Hibernate</li>
+            <li>Arquitetura de Microsserviços • APIs REST</li>
+            <li>SQL • PostgreSQL • SQL Server</li>
+            <li>Python • ETL com pandas</li>
+            <li>Modelagem de Dados • ORM</li>
+            <li>Docker • Git/GitHub</li>
+            <li>Qlik Sense • Power BI (visão voltada a produto)</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (parcial) -->
+    <div data-include="partials/footer.html"></div>
+  </div>
+
+  <!-- Script global -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

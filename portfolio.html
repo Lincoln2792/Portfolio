@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio — Projetos</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="site">
+    <!-- HEADER (parcial) -->
+    <div data-include="partials/header.html"></div>
+
+    <main class="container page">
+      <section class="section" aria-labelledby="proj-title">
+        <h1 id="proj-title">Projetos</h1>
+
+        <div class="grid cards">
+          <!-- Card 1 -->
+          <article class="card project">
+            <img
+              src="assets/img/Projeto1.png"
+              alt="Imagem do projeto 1"
+              loading="lazy" width="640" height="360"
+            />
+            <h3>Inventory control</h3>
+            <p class="meta">Tecnologias: Python</p>
+            <p>Sistema simples de controle de estoque em Python via linha de comando,
+              com cadastro de produtos, registro de entradas e saídas e persistência dos dados em arquivo JSON.</p>
+            <p>
+              <a class="button" href="https://github.com/Lincoln2792/Inventory_control" target="_blank" rel="noopener">Ver repositório</a>
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card project">
+            <img
+              src="assets/img/Projeto2.png"
+              alt="Imagem do projeto 2"
+              loading="lazy" width="640" height="360"
+            />
+            <h3>Control Screening</h3>
+            <p class="meta">Tecnologias: Python</p>
+            <p>Sistema de triagem hospitalar em Python via linha de comando,
+              que organiza pacientes em uma fila de espera utilizando lista encadeada
+              simples e prioridade por cor de cartão (amarelo e verde),
+              simulando a chamada para atendimento de forma ordenada.</p>
+            <p>
+              <a class="button" href="https://github.com/Lincoln2792/Control_screening" target="_blank" rel="noopener">Ver repositório</a>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (parcial) -->
+    <div data-include="partials/footer.html"></div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

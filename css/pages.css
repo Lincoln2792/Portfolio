@@ -1,0 +1,160 @@
+/* ===========================
+   PAGES.CSS — estilos por página (hero, seções, snap, etc.)
+   =========================== */
+
+/* ===== HERO tela-cheia: texto à esquerda, imagem à direita ===== */
+.hero {
+  /* ocupa a viewport descontando header fixo */
+  min-height: calc(100dvh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  min-height: calc(100vh  - var(--header-h));
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;      /* texto um pouco maior que a imagem */
+  align-items: center;                      /* centraliza verticalmente */
+  gap: clamp(16px, 3vw, 48px);
+  padding-block: clamp(16px, 4vh, 48px);
+  position: relative;                       /* para itens absolutos, se você usar */
+}
+.hero-content { order: 1; }
+.hero-media   { order: 2; display: flex; justify-content: flex-end; }
+
+/* avatar maior e recortado (escala em desktops grandes) */
+.hero .avatar {
+  width: clamp(160px, 14vw, 240px);
+  height: clamp(160px, 14vw, 240px);
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;   /* empilha */
+    gap: var(--space-3);
+  }
+
+  /* imagem em cima e centralizada */
+  .hero-media {
+    order: 1;
+    justify-content: center;
+  }
+  .hero .avatar {
+    margin: 0 auto;
+  }
+
+  /* texto abaixo (opcional: centraliza) */
+  .hero-content {
+    order: 2;
+    text-align: center;
+  }
+}
+
+/* ===== Seção genérica ===== */
+.section { padding: var(--space-5) 0; }
+
+/* ===== Citação (frase) ===== */
+.quote {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--primary);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 8px;
+}
+
+/* ===== Texto auxiliar ===== */
+.muted { color: var(--muted); }
+
+/* ===== Projetos/cards ===== */
+.project { display: grid; gap: var(--space-2); }
+.project h3 { margin: 0; }
+.project .meta { color: var(--muted); font-size: var(--step--1); }
+
+/* Imagens dos cards com tamanho padrão */
+.project img {
+  width: 100%;
+  height: 200px;            /* altura fixa padrão */
+  object-fit: cover;        /* corta sem deformar */
+  border-radius: 10px;      /* opcional */
+}
+
+/* ===== Educação/Cursos ===== */
+.edu-list { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.edu-list li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: var(--space-3); }
+.edu-list .muted { color: var(--muted); font-size: var(--step--1); display: block; margin-top: 4px; }
+.bullets { display: grid; gap: 4px; margin-top: 8px; color: var(--muted); font-size: var(--step--1); }
+.tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 12px; }
+
+/* ===== Chips (habilidades/competências) — padrão (fora da section-hero) ===== */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+.chips li { padding: 8px 12px; border:1px solid var(--border); background:var(--card); border-radius:999px; font-size: var(--step--1); }
+
+/* ===== Seção tela-cheia empilhada (Quem é o Lincoln? + Habilidades) ===== */
+.section-hero {
+  /* ocupa a viewport descontando o header */
+  min-height: calc(100dvh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  min-height: calc(100vh  - var(--header-h));
+
+  display: grid;
+  grid-template-columns: 1fr;      /* empilhado sempre */
+  grid-auto-rows: min-content;
+  align-content: center;           /* centraliza verticalmente o conjunto */
+  row-gap: clamp(20px, 3vh, 40px);
+  padding-block: clamp(24px, 6vh, 56px);
+}
+
+/* bloco de texto */
+.section-hero-content { display: grid; gap: var(--space-3); }
+
+/* bloco de habilidades */
+.section-hero-aside {
+  display: grid; gap: var(--space-3);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(16px, 2vh, 28px);
+}
+
+/* Chips desta seção em grade fluida para ocupar a largura */
+.section-hero .chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: clamp(8px, 1.2vw, 16px);
+  padding: 0;
+  list-style: none;
+}
+.section-hero .chips li {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+/* ===== Timeline ===== */
+.timeline { list-style: none; padding: 0; margin: 0; border-left:2px solid var(--border); }
+.timeline li { position: relative; padding: 0 0 var(--space-3) var(--space-3); }
+.t-dot { position:absolute; left:-6px; top:4px; width:10px; height:10px; border-radius:50%; background: var(--primary); }
+.t-content h3 { margin: 0 0 6px; }
+.t-content p { margin: 0; color: var(--muted); }
+
+/* ===== Scroll Snap: seção por seção dentro do <main class="snapper"> ===== */
+.snapper {
+  height: calc(100dvh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  height: calc(100vh  - var(--header-h));
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;   /* snap obrigatório */
+  overscroll-behavior: contain;    /* evita “vazar” para fora do main */
+}
+
+/* cada “tela” encaixa no topo */
+.snapper > .hero,
+.snapper > .section-hero {
+  min-height: calc(100dvh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  min-height: calc(100vh  - var(--header-h));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
